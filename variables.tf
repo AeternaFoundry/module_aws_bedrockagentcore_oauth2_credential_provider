@@ -51,6 +51,10 @@ Optional:
             - client_id_wo (optional)
             - client_secret (optional)
             - client_secret_wo (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -111,6 +115,11 @@ EOT
         client_secret_wo              = optional(string)
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
