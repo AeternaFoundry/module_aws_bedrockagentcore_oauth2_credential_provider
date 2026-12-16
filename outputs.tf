@@ -1,3 +1,7 @@
+output "bedrockagentcore_oauth2_credential_providers_callback_url" {
+  description = "Map of callback_url values across all bedrockagentcore_oauth2_credential_providers, keyed the same as var.bedrockagentcore_oauth2_credential_providers except keys with no callback_url are omitted"
+  value       = { for k, v in aws_bedrockagentcore_oauth2_credential_provider.bedrockagentcore_oauth2_credential_providers : k => v.callback_url if v.callback_url != null && length(v.callback_url) > 0 }
+}
 output "bedrockagentcore_oauth2_credential_providers_client_secret_arn" {
   description = "Map of client_secret_arn values across all bedrockagentcore_oauth2_credential_providers, keyed the same as var.bedrockagentcore_oauth2_credential_providers except keys with no client_secret_arn are omitted"
   value       = { for k, v in aws_bedrockagentcore_oauth2_credential_provider.bedrockagentcore_oauth2_credential_providers : k => v.client_secret_arn if v.client_secret_arn != null && length(v.client_secret_arn) > 0 }
